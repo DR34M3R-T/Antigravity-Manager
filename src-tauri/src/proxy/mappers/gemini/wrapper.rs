@@ -800,8 +800,10 @@ pub fn wrap_request_v2(
 
     if config.request_type == "image_gen" {
         final_request_obj["requestType"] = json!("image_gen");
+    } else if config.request_type == "web_search" {
+        final_request_obj["requestType"] = json!("web_search");
     } else if is_agent_request {
-        final_request_obj["requestType"] = json!("agent");
+        final_request_obj["requestType"] = json!(config.request_type);
     }
 
     if let Some(tok) = token {

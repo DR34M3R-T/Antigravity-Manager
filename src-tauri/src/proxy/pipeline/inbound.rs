@@ -4063,7 +4063,7 @@ impl InboundThinkingPipeline {
                 .map(crate::proxy::mappers::common_utils::contents_has_tool_interactions)
                 .unwrap_or(false);
             if has_tools || has_tool_interactions {
-                request_type = Some(json!("agent"));
+                request_type = Some(json!(crate::proxy::config::get_request_type_mode()));
             }
         }
 
